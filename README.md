@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/hero-dark.webp">
-    <img src="docs/brand/hero-light.webp" alt="HERO_ALT_TODO" width="100%">
+    <img src="docs/brand/hero-light.webp" alt="Speech analytics, contract first: from call audio to redacted, structured insight in auditable stages. Beside the words, an illustration of a headset and a sound wave flowing through four stage boxes (time, a shield, speech, a table) into an insight card with a small chart and one redacted value." width="100%">
   </picture>
 </p>
 
