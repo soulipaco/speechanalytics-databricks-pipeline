@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="The 16 contracted stages in six phases: Foundation turns WAV audio into redacted turns, and Insights turns those into call-level metrics and taxonomy-constrained insights. Only redacted text crosses into Insights.">
+<rect width="1200" height="640" rx="16" fill="#f7f5f0"/>
+<text x="28" y="42" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#9a4b6e">FOUNDATION</text><text x="140" y="42" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">8 stages · audio in, redacted turns out</text>
+<rect x="28" y="66" width="262" height="140" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1.5"/>
+<text x="46" y="92" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#5b6670">stages 01 · 02</text>
+<text x="46" y="118" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1e2a32">Land the audio</text>
+<text x="46" y="144" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">WAV files from a UC Volume</text>
+<text x="46" y="163" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">manifest: bronze_audio_files</text>
+<text x="46" y="182" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">optional: mono / 16 kHz</text>
+<rect x="324" y="66" width="262" height="140" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1.5"/>
+<text x="342" y="92" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#5b6670">stages 03 · 04 · 05</text>
+<text x="342" y="118" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1e2a32">Speech to text</text>
+<text x="342" y="144" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">diarize: who spoke when</text>
+<text x="342" y="163" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">transcribe: what was said</text>
+<text x="342" y="182" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">align both into turns</text>
+<rect x="620" y="66" width="262" height="140" rx="12" fill="#f1e3ea" stroke="#9a4b6e" stroke-width="1.5"/>
+<text x="638" y="92" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#5b6670">stages 06 · 07 · 08</text>
+<text x="638" y="118" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9a4b6e">Redact, then translate</text>
+<text x="638" y="144" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">Presidio + regex + residual scan</text>
+<text x="638" y="163" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">translate redacted text only</text>
+<text x="638" y="182" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">publish analytics-safe turns</text>
+<path d="M290,136.0 L320,136.0" stroke="#5b6670" stroke-width="1.8" fill="none"/>
+<path d="M320,136.0 l-8,-5 l0,10 z" fill="#5b6670"/>
+<path d="M586,136.0 L616,136.0" stroke="#5b6670" stroke-width="1.8" fill="none"/>
+<path d="M616,136.0 l-8,-5 l0,10 z" fill="#5b6670"/>
+<rect x="916" y="66" width="256" height="140" rx="12" fill="#dde8f1" stroke="#1f5f8b" stroke-width="1.5"/>
+<text x="934" y="92" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">gold data products</text>
+<text x="934" y="118" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1f5f8b">Redacted turns</text>
+<text x="934" y="146" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#1e2a32">gold_turns_redacted</text>
+<text x="934" y="167" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#1e2a32">gold_turns_translated</text>
+<text x="934" y="188" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">the translated table is optional</text>
+<path d="M882,136.0 L912,136.0" stroke="#5b6670" stroke-width="1.8" fill="none"/>
+<path d="M912,136.0 l-8,-5 l0,10 z" fill="#5b6670"/>
+<text x="751.0" y="232" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#9a4b6e">PII boundary: downstream reads redacted text</text>
+<path d="M1044.0,206 L1044.0,268 L159.0,268 L159.0,326" stroke="#1f5f8b" stroke-width="1.8" fill="none"/>
+<path d="M159.0,326 l-5,-8 l10,0 z" fill="#1f5f8b"/>
+<rect x="341.0" y="255" width="495.0" height="24" fill="#f7f5f0"/><text x="347.0" y="272" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">Insights re-reads the redacted turns, so re-analysis never re-runs ASR</text>
+<text x="28" y="306" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#9a4b6e">INSIGHTS</text><text x="122" y="306" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">8 stages · redacted turns in, call-level products out</text>
+<rect x="28" y="330" width="262" height="140" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1.5"/>
+<text x="46" y="356" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#5b6670">stages 01 · 02</text>
+<text x="46" y="382" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1e2a32">Measure and label set</text>
+<text x="46" y="408" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">talk time, silence, overlap</text>
+<text x="46" y="427" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">4 taxonomies to dim tables</text>
+<text x="46" y="446" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">no LLM involved</text>
+<rect x="324" y="330" width="262" height="140" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1.5"/>
+<text x="342" y="356" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#5b6670">stages 03 · 04 · 05</text>
+<text x="342" y="382" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1e2a32">Chunk, embed, index</text>
+<text x="342" y="408" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">split long calls into chunks</text>
+<text x="342" y="427" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">embed the chunks</text>
+<text x="342" y="446" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">vector index for RAG</text>
+<rect x="620" y="330" width="262" height="140" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1.5"/>
+<text x="638" y="356" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#5b6670">stages 06 · 07 · 08</text>
+<text x="638" y="382" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1e2a32">Insights, then gates</text>
+<text x="638" y="408" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">LLM labels from the taxonomies</text>
+<text x="638" y="427" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">one consolidated row per call</text>
+<text x="638" y="446" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">gates check labels and schema</text>
+<path d="M290,400.0 L320,400.0" stroke="#5b6670" stroke-width="1.8" fill="none"/>
+<path d="M320,400.0 l-8,-5 l0,10 z" fill="#5b6670"/>
+<path d="M586,400.0 L616,400.0" stroke="#5b6670" stroke-width="1.8" fill="none"/>
+<path d="M616,400.0 l-8,-5 l0,10 z" fill="#5b6670"/>
+<rect x="916" y="330" width="256" height="140" rx="12" fill="#dde8f1" stroke="#1f5f8b" stroke-width="1.5"/>
+<text x="934" y="356" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">gold data products</text>
+<text x="934" y="382" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1f5f8b">Call-level products</text>
+<text x="934" y="410" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#1e2a32">gold_conversation_metrics</text>
+<text x="934" y="431" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#1e2a32">gold_speech_insights</text>
+<text x="934" y="452" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">12 raw-text column names barred</text>
+<path d="M882,400.0 L912,400.0" stroke="#5b6670" stroke-width="1.8" fill="none"/>
+<path d="M912,400.0 l-8,-5 l0,10 z" fill="#5b6670"/>
+<rect x="28" y="500" width="1144" height="50" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1.2" stroke-dasharray="6 5"/><text x="46" y="530" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#1e2a32">ops_pipeline_runs · ops_file_status</text><text x="346" y="530" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">every stage records the run and each call&#8217;s status; one bad call is marked FAILED, the batch goes on</text>
+<text x="28" y="584" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#1e2a32"><tspan font-weight="600" fill="#9a4b6e">5 contract tests in CI</tspan> check the 16-stage order, the Git paths, the 4 taxonomies, the gold-schema privacy guard and the synthetic WAV fixture.</text><text x="28" y="606" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670">The design as contracted: no Databricks run of this pipeline is recorded yet (docs/16_validation_record.md).</text>
+</svg>
