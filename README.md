@@ -1,8 +1,37 @@
-# Speech Analytics Lakehouse (Databricks, Contract-First)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/hero-dark.webp">
+    <img src="docs/brand/hero-light.webp" alt="HERO_ALT_TODO" width="100%">
+  </picture>
+</p>
+
+<h1 align="center">Speech Analytics Lakehouse (Databricks, Contract-First)</h1>
+
+<h3 align="center">Turns recorded support calls into redacted turns, speech metrics and taxonomy-labelled call insights, for analytics teams on Databricks.</h3>
+<p align="center"><em>Contract-first: the 16-stage DAG, the taxonomies and the no-raw-text rule are checked in CI, without a workspace.</em></p>
+
+<p align="center"><a href="#local-validation"><b>Run the contract checks, then the smoke test</b></a> &nbsp;·&nbsp; <a href="docs/16_validation_record.md"><b>Check what was actually validated</b></a></p>
+
+<p align="center">
+  <a href="https://github.com/soulipaco/speechanalytics-databricks-pipeline/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/soulipaco/speechanalytics-databricks-pipeline/ci.yml?branch=main&label=CI&style=flat-square&labelColor=1e2a32" alt="CI status"></a>
+  <a href="docs/16_validation_record.md"><img src="https://img.shields.io/badge/status-prototype-9a4b6e?style=flat-square&labelColor=1e2a32" alt="Status: working prototype, no Databricks run recorded"></a>
+  <a href="workflows/full_job.json"><img src="https://img.shields.io/badge/DAG-16_stages-9a4b6e?style=flat-square&labelColor=1e2a32&logo=databricks&logoColor=white" alt="16-stage Databricks workflow DAG"></a>
+  <a href="tests/test_repository_contracts.py"><img src="https://img.shields.io/badge/contract_tests-5-9a4b6e?style=flat-square&labelColor=1e2a32" alt="5 contract tests"></a>
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Python-3.11-9a4b6e?style=flat-square&labelColor=1e2a32&logo=python&logoColor=white" alt="Python 3.11"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-9a4b6e?style=flat-square&labelColor=1e2a32" alt="MIT licence"></a>
+</p>
 
 > **Maturity: working prototype.** Deterministic local contracts and CI cover
 > compilation, workflows, taxonomies, schema privacy, and the synthetic sample
 > path. No successful Databricks pipeline run is claimed yet.
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>Executed</b><br><sub>Locally and in CI on Python 3.11: all 16 notebook sources compile; both workflow templates keep the canonical 16-stage linear DAG with Git-source paths; the four taxonomies parse with unique labels; the gold insights schema holds no raw-text column; the synthetic WAV fixture is deterministic. Five contract tests, plus a Gitleaks scan in CI.</sub></td>
+    <td width="34%" valign="top"><b>Not executed, and it says so</b><br><sub>No Databricks job has been run: no successful pipeline execution is recorded. The WAV fixture is synthetic tones, not speech, so transcription, redaction quality and LLM insights are not evidenced. The templates still need workspace compute and existing Unity Catalog resources.</sub></td>
+    <td width="33%" valign="top"><b>Not claimed</b><br><sub>Not released and not production-ready. No compliance certification (SOC2, ISO, HIPAA) and no legal advice. An LLM check for leftover PII is a secondary signal, never the primary control.</sub></td>
+  </tr>
+</table>
 
 ## What this repo is
 This repository contains a Databricks-native speech analytics pipeline implemented as notebook-source Python scripts.
@@ -34,6 +63,21 @@ Best entry points:
 5. `docs/16_validation_record.md`
 
 If you only read one notebook: `notebooks/insights/insights_07_llm_consolidate_call_insights.py`, because it shows taxonomy-constrained call-level synthesis and final gold output shaping in one stage.
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/how-it-works-dark.svg">
+  <img src="docs/img/how-it-works-light.svg" alt="The 16 contracted stages grouped into six phases. Foundation (stages 01 to 08) lands WAV files from a Unity Catalog Volume, turns speech into diarized and transcribed turns, then redacts PII with Presidio, regex rules and a residual scan before translating only the redacted text, and publishes gold_turns_redacted and the optional gold_turns_translated; that redaction step is the PII boundary. Insights (stages 01 to 08) re-reads the redacted turns, so re-analysis never re-runs ASR: it computes talk time, silence and overlap and loads four taxonomies, chunks, embeds and indexes the text for retrieval, then extracts taxonomy-constrained LLM labels, consolidates one row per call and applies quality gates, publishing gold_conversation_metrics and gold_speech_insights with 12 raw-text column names barred. Every stage writes to ops_pipeline_runs and ops_file_status. Five contract tests in CI check the stage order, Git paths, taxonomies, privacy guard and WAV fixture, and no Databricks run of the pipeline is recorded yet." width="100%">
+</picture>
+
+**The redaction stage is the boundary.** Everything after it reads redacted text:
+translation runs on redacted turns only, chunk-level LLM extraction stores hashed chunk
+references (`chunk_text_hash`) rather than chunk text, and the final quality gate fails
+the run if a transcript-like column appears in `gold_speech_insights`. The picture shows
+the design as contracted in [`docs/02_architecture.md`](docs/02_architecture.md) and
+[`docs/05_security_and_pii.md`](docs/05_security_and_pii.md); it is drawn by
+[`docs/brand/build.py`](docs/brand/build.py) from the stage list and guards that CI checks.
 
 ## Local validation
 
@@ -149,3 +193,18 @@ Recommended smoke-test kill switches:
 - The workflow templates still require workspace-specific compute selection and
   existing Unity Catalog resources.
 - Non-blocking warning: `notebooks/insights/insights_06_llm_extract_chunk_insights.py` uses `DELETE + INSERT` for `ops_pipeline_runs` where most notebooks use `MERGE`.
+
+## The stack
+
+| | Its part here |
+|---|---|
+| ![Databricks](https://img.shields.io/badge/Databricks-Workflows_·_Unity_Catalog-FF3621?style=flat-square&logo=databricks&logoColor=white) | The target platform: two job templates (`workflows/`) read the notebooks from Git; WAV files sit in a Unity Catalog Volume; the tables are Delta. |
+| ![PySpark](https://img.shields.io/badge/PySpark-notebooks-E25A1C?style=flat-square&logo=apachespark&logoColor=white) | All 16 notebook-source stages: reads, upserts and the ops tables. |
+| ![Whisper](https://img.shields.io/badge/Whisper-ASR-1e2a32?style=flat-square) ![pyannote](https://img.shields.io/badge/pyannote-diarization-1e2a32?style=flat-square) | Optional backends for transcription (`faster-whisper` or `openai-whisper`, Foundation 04) and diarization (Foundation 03, which has a fallback). |
+| ![Presidio](https://img.shields.io/badge/Presidio-PII_redaction-1e2a32?style=flat-square) | PII detection and anonymization in Foundation 06, alongside regex rules and a residual scan. |
+| ![Hugging Face](https://img.shields.io/badge/Hugging_Face-translation_·_embeddings-FFD21E?style=flat-square&logo=huggingface&logoColor=black) | Local backends for translation (`transformers`, Foundation 07) and chunk embeddings (`sentence-transformers` or `transformers`, Insights 04). |
+| ![MLflow](https://img.shields.io/badge/MLflow-serving_endpoints-0194E2?style=flat-square&logo=mlflow&logoColor=white) ![Vector Search](https://img.shields.io/badge/Vector_Search-RAG-FF3621?style=flat-square&logo=databricks&logoColor=white) | Databricks serving endpoints through `mlflow.deployments` for translation, embeddings and LLM calls; Databricks Vector Search for retrieval (Insights 05/06). An OpenAI-compatible or HTTP backend can stand in for the LLM. |
+| ![PyYAML](https://img.shields.io/badge/PyYAML-taxonomies-1e2a32?style=flat-square) | The four taxonomies (`taxonomies/*.yml`) and their validation. |
+| ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![Gitleaks](https://img.shields.io/badge/Gitleaks-secret_scan-1e2a32?style=flat-square) | Compilation, `tools/validate_repo.py` and the five contract tests on every push to `main` and every pull request, plus a full-history secret scan. |
+
+The diagram above is drawn by [`docs/brand/build.py`](docs/brand/build.py) (`python docs/brand/build.py`), which reads the stage list, taxonomy count and privacy guard from `tools/validate_repo.py` and the test count from `tests/`, so it cannot drift from what CI checks.
